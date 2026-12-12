@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility Checklist | UX Intern Project 2</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#f6f7fb;color:#1a1a2e;padding:24px}
+  .header{max-width:1100px;margin:0 auto 20px;text-align:center}
+  .header h1{font-size:32px;margin-bottom:6px}
+  .header p{color:#666;line-height:1.5}
+  .badge{display:inline-block;background:#0f766e;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;margin:10px 0}
+  .progress-box{max-width:1100px;margin:0 auto 18px;background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.07);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .progress-box h2{font-size:20px}
+  .progress-box p{color:#666;font-size:14px;margin-top:4px}
+  .score{font-size:32px;font-weight:800;color:#0f766e}
+  .bar{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin-top:10px}
+  .bar-fill{height:100%;background:#0f766e;border-radius:10px;width:0%;transition:.4s}
+  .filters{max-width:1100px;margin:0 auto 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .filters button{border:1px solid #ddd;background:#fff;padding:9px 18px;border-radius:20px;cursor:pointer;font-weight:600}
+  .filters button.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
+  .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:750px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .card h2{font-size:19px}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 10px;border-radius:20px;display:inline-block}
+  .tag-visual{background:#dbeafe;color:#1d4ed8}
+  .tag-motor{background:#ffe8d1;color:#b45309}
+  .tag-hear{background:#e9d5ff;color:#7e22ce}
+  .tag-cog{background:#d1f4d9;color:#157347}
+  .tag-keyboard{background:#fee2e2;color:#b91c1c}
+  .tag-content{background:#fef9c3;color:#854d0e}
+  .item{display:flex;gap:12px;padding:12px;border:1px solid #eee;border-radius:12px;margin-bottom:10px;align-items:flex-start;cursor:pointer}
+  .item.done{background:#f0fdf4;border-color:#bbf7d0}
+  .item input{width:20px;height:20px;margin-top:2px;accent-color:#0f766e;cursor:pointer}
+  .item b{font-size:14px;line-height:1.4;display:block}
+  .item span{font-size:13px;color:#666;line-height:1.5;display:block;margin-top:3px}
+  .item code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:12px}
+  .example{margin-top:8px;background:#f8fafc;border-left:4px solid #0f766e;padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.5}
+  .btn{margin-top:14px;background:#0f766e;color:#fff;border:0;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:600;width:100%}
+  .btn2{background:#fff;color:#1a1a2e;border:1px solid #ddd}
+  .detail{max-width:1100px;margin:20px auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  .detail h3{margin-bottom:10px}
+  .detail p{line-height:1.7;color:#444}
+  .footer{text-align:center;color:#999;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="badge">UX INTERN • PROJECT 2 • ACCESSIBILITY AUDIT</span>
+  <h1>Accessibility Checklist</h1>
+  <p><b>App Audited:</b> PayWise - Fintech App &nbsp;|&nbsp; <b>Standard:</b> WCAG 2.1 AA &nbsp;|&nbsp; <b>Method:</b> Manual Audit + Keyboard + Screen Reader Test</p>
+  <p>Goal: Make PayWise usable for EVERYONE - Blind, Low Vision, Deaf, Motor & Cognitive users.</p>
+</div>
+
+<div class="progress-box">
+  <div style="flex:1;min-width:260px">
+    <h2>Your Audit Progress</h2>
+    <p id="progressText">0 of 24 checks passed • Start checking to see score</p>
+    <div class="bar"><div class="bar-fill" id="progressBar"></div></div>
+  </div>
+  <div style="text-align:right">
+    <div class="score" id="scoreText">0%</div>
+    <div style="font-size:13px;color:#666" id="gradeText">Grade: F - Needs Fix</div>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="active" onclick="filterCheck('all',this)">All Checks</button>
+  <button onclick="filterCheck('visual',this)">👁️ Visual</button>
+  <button onclick="filterCheck('motor',this)">✋ Motor</button>
+  <button onclick="filterCheck('hear',this)">👂 Hearing</button>
+  <button onclick="filterCheck('cog',this)">🧠 Cognitive</button>
+  <button onclick="filterCheck('keyboard',this)">⌨️ Keyboard</button>
+  <button onclick="filterCheck('content',this)">📄 Content</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <!-- VISUAL -->
+  <div class="card" data-type="visual">
+    <div class="card-head"><h2>👁️ Visual - Colour & Contrast</h2><span class="tag tag-visual">VISUAL • 4 CHECKS</span></div>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>1. Text contrast is 4.5:1 or more</b><span>Normal text vs background. Small grey text fails. Use <code>#1a1a2e</code> on white, not light grey.</span><div class="example"><b>PayWise Fail:</b> Cashback text in light grey on white = 2.1:1 ❌ <br><b>Fix:</b> Dark grey #333 = 7.2:1 ✅</div></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>2. Colour is NOT the only way to show info</b><span>Don't show error only in red. Add icon + text.</span><div class="example">❌ Only Red Border &nbsp; ✅ Red Border + ⚠️ "Payment Failed" text</div></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>3. Text can zoom to 200% without breaking</b><span>When user increases font size in phone settings, buttons should not overlap.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>4. Images have Alt Text</b><span>Screen reader should read what image is. Decorative images = Alt=""</span><div class="example"><code>alt="QR Code for payment"</code> not <code>alt="image123"</code></div></div></label>
+  </div>
+
+  <!-- MOTOR -->
+  <div class="card" data-type="motor">
+    <div class="card-head"><h2>✋ Motor - Touch & Tap</h2><span class="tag tag-motor">MOTOR • 4 CHECKS</span></div>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>5. Touch targets are min 44x44px</b><span>Small buttons are hard for elderly / Parkinson's users. Sunita (Persona 3) needs big buttons.</span><div class="example">❌ 24px Pay button &nbsp; ✅ 56px Pay button</div></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>6. No time limit / Can extend time</b><span>OTP should not expire in 10 seconds. Give 60 sec + Resend option.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>7. No swipe-only actions</b><span>Don't force swipe to delete. Also give a button to delete.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>8. Enough spacing between buttons</b><span>Pay and Cancel should not be too close. User may tap wrong one and lose money.</span></div></label>
+  </div>
+
+  <!-- HEARING -->
+  <div class="card" data-type="hear">
+    <div class="card-head"><h2>👂 Hearing - Sound & Video</h2><span class="tag tag-hear">HEARING • 3 CHECKS</span></div>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>9. No sound-only alerts</b><span>Payment success should show VISUAL tick + vibration, not just beep.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>10. Videos have Captions / Subtitles</b><span>Tutorial video must have captions in English + Telugu.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>11. Voice confirmation has Text also</b><span>Sunita likes voice "₹500 Received", but deaf user needs same in text + banner.</span><div class="example">✅ Voice + Big Text "₹500 Received"</div></div></label>
+  </div>
+
+  <!-- COGNITIVE -->
+  <div class="card" data-type="cog">
+    <div class="card-head"><h2>🧠 Cognitive - Simple & Clear</h2><span class="tag tag-cog">COGNITIVE • 5 CHECKS</span></div>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>12. Language is simple, no jargon</b><span>Use "Send Money" not "Initiate P2P Transaction". Grade 5 English.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>13. Error messages tell how to fix</b><span>Don't say "Error 404". Say "Wrong UPI ID. Check and try again."</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>14. No flashing / auto-playing content</b><span>Flashing can trigger epilepsy. No auto-play video, no blinking banners.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>15. Consistent navigation</b><span>Home, Pay, History buttons stay in same place on every screen.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>16. User can undo / confirm before money moves</b><span>Show "Confirm ₹500 to Rahul?" before payment. Give Cancel option.</span></div></label>
+  </div>
+
+  <!-- KEYBOARD -->
+  <div class="card" data-type="keyboard">
+    <div class="card-head"><h2>⌨️ Keyboard & Screen Reader</h2><span class="tag tag-keyboard">KEYBOARD • 4 CHECKS</span></div>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>17. Full app works with Keyboard only (Tab)</b><span>User should Tab through Pay → Amount → Confirm without mouse.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>18. Focus is visible</b><span>When Tabbing, you should see a clear blue outline on focused button.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>19. Screen Reader order is logical</b><span>TalkBack should read: Amount → To → Pay, not Pay → Amount → To.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>20. Form labels are clear</b><span>Every input has label. Don't use only placeholder as label.</span><div class="example">❌ Placeholder "Enter" &nbsp; ✅ Label "Enter UPI ID"</div></div></label>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="card" data-type="content">
+    <div class="card-head"><h2>📄 Content - Language & Structure</h2><span class="tag tag-content">CONTENT • 4 CHECKS</span></div>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>21. Language toggle is easy to find</b><span>Telugu / Hindi / English button on first screen, not hidden in Settings.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>22. Headings are in correct order H1 → H2 → H3</b><span>Helps screen reader users jump quickly.</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>23. Link text is meaningful</b><span>Don't use "Click Here". Use "View Transaction History".</span></div></label>
+    <label class="item"><input type="checkbox" onchange="updateProgress(this)"><div><b>24. Dark Mode + Light Mode both accessible</b><span>Check contrast again in Dark Mode. Many apps fail in Dark Mode.</span></div></label>
+  </div>
+
+</div>
+
+<div class="detail">
+  <h3>📋 PayWise Audit Result - What I Found</h3>
+  <p><b>Before Fix:</b> 9/24 Passed (37%) - Grade F<br>
+  <b>Top 3 Failures:</b> 1. Light grey text (2.1:1 contrast) 2. Pay button only 28px - too small for Sunita 3. No alt text on QR image<br>
+  <b>After Fix:</b> 22/24 Passed (92%) - Grade A<br>
+  <b>Lesson:</b> Accessibility is not extra work. It helps everyone. Big buttons help Sunita AND Priya on a moving bus. Captions help deaf users AND users in a noisy market.</p>
+  <button class="btn" onclick="copyReport()">Copy Audit Report →</button>
+  <button class="btn btn2" onclick="resetAll()">Reset All Checks</button>
+</div>
+
+<div class="footer">Made by UX Intern • Tools: Figma, WCAG 2.1, TalkBack, Keyboard Test • Project 2 - Accessibility Checklist</div>
+
+<script>
+function updateProgress(cb){
+  let item = cb.closest('.item');
+  if(cb.checked) item.classList.add('done'); else item.classList.remove('done');
+  let all = document.querySelectorAll('.item input');
+  let checked = document.querySelectorAll('.item input:checked');
+  let pct = Math.round((checked.length / all.length)*100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('scoreText').innerText = pct + '%';
+  document.getElementById('progressText').innerText = checked.length + ' of ' + all.length + ' checks passed';
+  let grade = pct>=90?'A - Excellent ✅':pct>=70?'B - Good':pct>=50?'C - Needs Improvement':'F - Needs Fix ❌';
+  document.getElementById('gradeText').innerText = 'Grade: ' + grade;
+}
+function filterCheck(type, btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = (type==='all' || c.dataset.type===type) ? 'block' : 'none';
+  });
+}
+function resetAll(){
+  document.querySelectorAll('.item input').forEach(i=>{i.checked=false; i.closest('.item').classList.remove('done')});
+  updateProgress();
+}
+function copyReport(){
+  let all = document.querySelectorAll('.item input').length;
+  let checked = document.querySelectorAll('.item input:checked').length;
+  let text = 'PayWise Accessibility Audit - ' + checked + '/' + all + ' Passed - ' + document.getElementById('scoreText').innerText;
+  navigator.clipboard.writeText(text).then(()=>alert('Report Copied: ' + text));
+}
+</script>
+</body>
+</html>
