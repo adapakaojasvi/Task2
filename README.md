@@ -84,13 +84,13 @@ Payment success was only a beep. Deaf user got no confirmation.
 Button said "Initiate P2P Transaction". Users did not understand.
 *Fix:* Changed to "Send Money"
 
-6. AFTER FIX
+ AFTER FIX
 
 Score: 22/24 Passed = 92% - Grade A
 
 Remaining 2 pending: Full Dark Mode contrast check + Complete Telugu captions for all videos - kept for next sprint.
 
-7. DESIGN IMPLICATIONS
+ DESIGN IMPLICATIONS
 
 For Priya (Student): Big buttons help her when she is in a moving bus. Captions help her when she is in a noisy classroom.
 For Rahul (Professional): Keyboard navigation helps him work fast on laptop. Clear error messages save his time.
